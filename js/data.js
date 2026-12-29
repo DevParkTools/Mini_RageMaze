@@ -74,8 +74,6 @@ const PU_M=[
 {glow:'#ff3355',rows:["ww.....ww","ww.....ww","rr.....rr","rr.....rr","rrr...rrr",".rrrrrrr.","..rrrrr..","....r....","........."]}
 ];
 const PU_NAME=['택시','핑계','전화 통화','봉투'];
-const QNAME=['자동','최고','절약'];
-const CNAME=['자동','스와이프','조이스틱','D-패드'];
 const PANEL_T={tut:'플레이 방법',slots:'세이브 파일',settings:'설정',records:'기록 · 업적',help:'조작법 · 도움말',pause:'일시정지'};
 const BASSN=[55,55,82.41,55,65.41,65.41,98,65.41,73.42,73.42,110,73.42,61.74,61.74,92.5,61.74];
 const ARP=[1,1.5,2,1.5];

@@ -128,7 +128,7 @@ function uiBuild(scr){
   if(scr==='title'){
     L.push({t:'btn',big:1,ic:'play',l:'도망가기',a:function(){uiOpen('slots',true);}});
     L.push({t:'btn',ic:'sword',l:'온라인 대전',a:function(){Match.open();}});
-    L.push({t:'btn',ic:'gear',l:'설정',a:function(){uiOpen('settings',true);}});
+    L.push({t:'btn',ic:'gear',l:'설정',a:function(){DPSettings.open();}});
     if(DPRotate.can)L.push({t:'btn',ic:'retry',l:'화면 회전',a:function(){DPRotate.toggle();}});
     L.push({t:'btn',ic:'trophy',l:'기록 · 업적',a:function(){uiOpen('records',true);}});
     L.push({t:'btn',ic:'help',l:'도움말',a:function(){uiOpen('help',true);}});
@@ -151,43 +151,6 @@ function uiBuild(scr){
     L.push({t:'btn',dock:1,big:cs.ck?0:1,ic:cs.ck?'retry':'play',col:cs.ck?'#ffffff':'#c8ff2e',l:cs.ck?'처음부터':'회식 시작',a:function(){
       if(false){cfg.tut=true;save();uiOpen('tut',true);}
       else startGame(false);
-    }});
-  }else if(scr==='settings'){
-    L.push({t:'hdr',l:'사운드'});
-    L.push({t:'tog',l:'효과음',g:function(){return cfg.sfx;},s:function(v){cfg.sfx=v;}});
-    L.push({t:'sld',l:'효과음 볼륨',g:function(){return cfg.sv;},s:function(v){cfg.sv=v;applyVol();}});
-    L.push({t:'tog',l:'배경 음악',g:function(){return cfg.music;},s:function(v){cfg.music=v;}});
-    L.push({t:'sld',l:'음악 볼륨',g:function(){return cfg.mv;},s:function(v){cfg.mv=v;applyVol();}});
-    L.push({t:'hdr',l:'화면'});
-    L.push({t:'cho',l:'해상도 품질',g:function(){return QNAME[cfg.q];},s:function(d){cfg.q=(cfg.q+d+3)%3;relayout();}});
-    L.push({t:'tog',l:'CRT 효과',g:function(){return cfg.crt;},s:function(v){cfg.crt=v;}});
-    L.push({t:'tog',l:'화면 흔들림',g:function(){return cfg.shake;},s:function(v){cfg.shake=v;}});
-    L.push({t:'tog',l:'파티클 효과',g:function(){return cfg.fx;},s:function(v){cfg.fx=v;}});
-    L.push({t:'tog',l:'FPS 표시',g:function(){return cfg.fps;},s:function(v){cfg.fps=v;}});
-    L.push({t:'tog',l:'자동 전체화면 (모바일)',g:function(){return cfg.afs;},s:function(v){cfg.afs=v;}});
-    if(DPRotate.can)L.push({t:'btn',l:function(){return '화면 회전  ·  '+(DPRotate.on?'켜짐':'꺼짐');},a:function(){DPRotate.toggle();}});
-    if(document.documentElement.requestFullscreen){
-      L.push({t:'btn',l:'전체화면 전환',a:function(){
-        if(document.fullscreenElement){document.exitFullscreen();}
-        else{document.documentElement.requestFullscreen().catch(function(){});}
-      }});
-    }
-    L.push({t:'hdr',l:'조작'});
-    L.push({t:'cho',l:'조작 방식',g:function(){return CNAME[cfg.ctrl];},s:function(d){cfg.ctrl=(cfg.ctrl+d+4)%4;relayout();}});
-    L.push({t:'sld',l:'버튼 크기',g:function(){return (cfg.csz-0.7)/0.7;},s:function(v){cfg.csz=0.7+v*0.7;layoutCtl();}});
-    L.push({t:'sld',l:'버튼 투명도',g:function(){return (cfg.cop-0.3)/0.7;},s:function(v){cfg.cop=0.3+v*0.7;}});
-    L.push({t:'tog',l:'왼손 모드',g:function(){return cfg.lh;},s:function(v){cfg.lh=v;layoutCtl();}});
-    L.push({t:'tog',l:'진동',g:function(){return cfg.vib;},s:function(v){cfg.vib=v;if(v)vib(25);}});
-    L.push({t:'hdr',l:'데이터'});
-    L.push({t:'btn',col:'#ff5577',l:function(){return ui.confirm>0?'모든 슬롯이 삭제됩니다. 한 번 더 탭':'모든 데이터 초기화';},a:function(){
-      askReset(function(){
-        try{localStorage.removeItem('glowMaze3');localStorage.removeItem('glowMaze2');}catch(e){}
-        slots=[newSlot(),newSlot(),newSlot()];
-        curSlot=0;
-        bindSlot();
-        bakeSprites();
-        uiOpen('settings',false);
-      });
     }});
   }else if(scr==='records'){
     L.push({t:'hdr',l:function(){return 'SLOT '+(curSlot+1)+'  ·  모드별 최고 기록';}});
@@ -228,7 +191,7 @@ function uiBuild(scr){
     L.push({t:'btn',big:1,ic:'play',col:'#c8ff2e',l:'시작',a:function(){startGame(false);}});
   }else if(scr==='pause'){
     L.push({t:'btn',big:1,ic:'play',col:'#c8ff2e',l:'계속 도망가기',a:function(){paused=false;}});
-    L.push({t:'btn',ic:'gear',l:'설정',a:function(){uiOpen('settings',true);}});
+    L.push({t:'btn',ic:'gear',l:'설정',a:function(){DPSettings.open();}});
     L.push({t:'btn',ic:'retry',col:'#ffb62e',l:function(){return ui.confirm>0?'타이틀로 나갈까요? 한 번 더 탭':'처음부터';},a:function(){askReset(function(){startGame(false);});}});
     L.push({t:'btn',ic:'home',col:'#ff8fe8',l:'나가기 (진행 저장됨)',a:function(){toTitle();}});
   }

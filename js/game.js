@@ -209,11 +209,7 @@ function readInsets(){
   SB=parseFloat(s.paddingBottom)||0;
 }
 function calcDpr(){
-  const d=window.devicePixelRatio||1;
-  let v;
-  if(cfg.q===1)v=Math.max(3,Math.min(d*1.5,4));
-  else if(cfg.q===2)v=Math.max(1,Math.min(d,2));
-  else v=Math.max(2,Math.min(d,3));
+  let v=DPQuality.ratio;
   const cap=16000000;
   if(W*H*v*v>cap)v=Math.max(1,Math.sqrt(cap/(W*H)));
   return v;
