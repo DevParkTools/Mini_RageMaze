@@ -129,6 +129,7 @@ function uiBuild(scr){
     L.push({t:'btn',big:1,ic:'play',l:'도망가기',a:function(){uiOpen('slots',true);}});
     L.push({t:'btn',ic:'sword',l:'온라인 대전',a:function(){Match.open();}});
     L.push({t:'btn',ic:'gear',l:'설정',a:function(){uiOpen('settings',true);}});
+    if(DPRotate.can)L.push({t:'btn',ic:'retry',l:'화면 회전',a:function(){DPRotate.toggle();}});
     L.push({t:'btn',ic:'trophy',l:'기록 · 업적',a:function(){uiOpen('records',true);}});
     L.push({t:'btn',ic:'help',l:'도움말',a:function(){uiOpen('help',true);}});
   }else if(scr==='slots'){
@@ -164,6 +165,7 @@ function uiBuild(scr){
     L.push({t:'tog',l:'파티클 효과',g:function(){return cfg.fx;},s:function(v){cfg.fx=v;}});
     L.push({t:'tog',l:'FPS 표시',g:function(){return cfg.fps;},s:function(v){cfg.fps=v;}});
     L.push({t:'tog',l:'자동 전체화면 (모바일)',g:function(){return cfg.afs;},s:function(v){cfg.afs=v;}});
+    if(DPRotate.can)L.push({t:'btn',l:function(){return '화면 회전  ·  '+(DPRotate.on?'켜짐':'꺼짐');},a:function(){DPRotate.toggle();}});
     if(document.documentElement.requestFullscreen){
       L.push({t:'btn',l:'전체화면 전환',a:function(){
         if(document.fullscreenElement){document.exitFullscreen();}
