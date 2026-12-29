@@ -256,6 +256,6 @@ const aoMask = (solid, x, y) => (solid(x, y - 1) ? 1 : 0) | (solid(x + 1, y - 1)
 window.DPFX = {
   get on() { return active(); },
   Ribbon, streak, kick, rise, radial, flare, sky, cloud, flow, hills, ao, aoMask,
-  row: { tab: 'screen', type: 'toggle', label: '빛과 잔상 효과', hint: '그래픽 해상도가 낮음이면 꺼집니다', get: () => on, set: v => { on = !!v; try { localStorage.setItem(KEY, on ? '1' : '0'); } catch (e) {} } }
+  row: { tab: 'screen', type: 'toggle', label: '특수 효과', hint: '끄면 더 가볍게 움직입니다. 해상도가 낮음이면 꺼집니다', get: () => on, set: v => { on = !!v; try { localStorage.setItem(KEY, on ? '1' : '0'); } catch (e) {} } }
 };
 })();
