@@ -655,7 +655,7 @@ function render(){
   ctx.setTransform(cv.width/W,0,0,cv.height/H,0,0);
   ctx.imageSmoothingEnabled=false;
   if(shakeT>0&&cfg.shake){
-    const m=Math.min(1,shakeT*3)*cell*0.35;
+    const m=Math.min(1,shakeT*3)*cell*0.14;
     ctx.translate((Math.random()-0.5)*m,(Math.random()-0.5)*m);
   }
   drawBg();
@@ -666,7 +666,7 @@ function render(){
     drawInter();
   }else{
     drawMaze();
-    if(cfg.shake){const q=tilePx(plx,ply);DPFX.rise(dashT>.3?.24:shakeT,.23,.45,q.x/W,q.y/H);}
+    if(cfg.shake){const q=tilePx(plx,ply);DPFX.rise(shakeT,.23,.45,q.x/W,q.y/H);}
     DPFX.radial(ctx,cv);
     drawHud();
     if(cheer.t>0&&(state==='play'||state==='ready')){
@@ -684,7 +684,7 @@ function render(){
     else if(state==='play'&&gatePhase===1&&gates.length>0&&Math.floor(clock*6)%2===0)text('가게 문이 닫힙니다',mx+mw/2,my+cell*0.5,cell*0.8,'#ff3d6e','center');
     if(state==='dying'&&stateT>0.6)banner(roastS,'#ff8fa0',13);
     if(rageT>0&&state==='play'&&Math.floor(clock*5)%2===0)text('가짜였습니다. 부장님이 신났습니다',mx+mw/2,my+mh-cell*0.8,cell*0.8,'#ff5a6e','center');
-    if(flashR>0){ctx.fillStyle='rgba(255,60,90,'+Math.min(0.5,flashR)+')';ctx.fillRect(0,0,W,H);}
+    if(flashR>0){ctx.fillStyle='rgba(255,60,90,'+Math.min(0.18,flashR)+')';ctx.fillRect(0,0,W,H);}
     drawCtl();
   }
   if(paused&&state!=='title'){

@@ -615,7 +615,7 @@ function update(dt){
   }else if(state==='inter'){
     if(stateT>=4.6)nextLevel();
   }else if(state==='clear'){
-    flashOn=Math.floor(stateT*5)%2===1;
+    flashOn=Math.floor(stateT*1.6)%2===1;
     if(stateT>=2.4){
       flashOn=false;
       if(!feverDone&&level%3===0){

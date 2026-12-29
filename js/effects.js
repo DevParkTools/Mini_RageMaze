@@ -79,8 +79,8 @@ const streak = (g, x, y, vx, vy, len, w, color, alpha) => {
   g.globalAlpha = ga; g.globalCompositeOperation = op;
 };
 
-let blur = 0, bx = .5, by = .5, small = null, sg = null, acc = null, ag = null;
-const kick = (p, x, y) => { if (calm || !active()) return; if (p >= blur) { blur = Math.min(1, p); bx = x === undefined ? .5 : clamp(x, 0, 1); by = y === undefined ? .5 : clamp(y, 0, 1); } };
+let kicked = -1e4, blur = 0, bx = .5, by = .5, small = null, sg = null, acc = null, ag = null;
+const kick = (p, x, y) => { const now = performance.now(); if (calm || !active() || now - kicked < 1500) return; p *= .45; if (p >= blur) { kicked = now; blur = Math.min(.45, p); bx = x === undefined ? .5 : clamp(x, 0, 1); by = y === undefined ? .5 : clamp(y, 0, 1); } };
 let last = 0;
 const rise = (v, lo, hi, x, y) => { if (v > last + (hi - lo) * .05 && v >= lo) kick(.4 + .6 * clamp((v - lo) / (hi - lo), 0, 1), x, y); last = v; };
 const radial = (g, cv, x, y, w, h) => {
@@ -100,7 +100,7 @@ const radial = (g, cv, x, y, w, h) => {
   g.globalAlpha = 1; g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'low'; g.globalCompositeOperation = 'source-over';
   g.drawImage(acc, x, y, w, h);
   g.restore();
-  blur *= .86;
+  blur *= .8;
 };
 
 const glow = (r, col, ring) => {
