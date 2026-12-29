@@ -273,6 +273,12 @@ function drawIcon(n,cx,cy,r,c){
     ctx.lineTo(cx-r*0.6,cy+r);
     ctx.closePath();
     ctx.fill();
+  }else if(n==='sword'){
+    ctx.moveTo(cx-r*0.8,cy-r*0.8);
+    ctx.lineTo(cx+r*0.8,cy+r*0.8);
+    ctx.moveTo(cx+r*0.8,cy-r*0.8);
+    ctx.lineTo(cx-r*0.8,cy+r*0.8);
+    ctx.stroke();
   }else if(n==='gear'){
     for(let i=0;i<8;i++){
       const a=i*Math.PI/4;

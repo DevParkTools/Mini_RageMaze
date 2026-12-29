@@ -127,6 +127,7 @@ function uiBuild(scr){
   const L=[];
   if(scr==='title'){
     L.push({t:'btn',big:1,ic:'play',l:'도망가기',a:function(){uiOpen('slots',true);}});
+    L.push({t:'btn',ic:'sword',l:'온라인 대전',a:function(){Match.open();}});
     L.push({t:'btn',ic:'gear',l:'설정',a:function(){uiOpen('settings',true);}});
     L.push({t:'btn',ic:'trophy',l:'기록 · 업적',a:function(){uiOpen('records',true);}});
     L.push({t:'btn',ic:'help',l:'도움말',a:function(){uiOpen('help',true);}});
