@@ -79,26 +79,26 @@ const streak = (g, x, y, vx, vy, len, w, color, alpha) => {
   g.globalAlpha = ga; g.globalCompositeOperation = op;
 };
 
-let blur = 0, bx = .5, by = .5, small = null, sg = null;
+let blur = 0, bx = .5, by = .5, small = null, sg = null, acc = null, ag = null;
 const kick = (p, x, y) => { if (calm || !active()) return; if (p >= blur) { blur = Math.min(1, p); bx = x === undefined ? .5 : clamp(x, 0, 1); by = y === undefined ? .5 : clamp(y, 0, 1); } };
 let last = 0;
 const rise = (v, lo, hi, x, y) => { if (v > last + (hi - lo) * .05 && v >= lo) kick(.4 + .6 * clamp((v - lo) / (hi - lo), 0, 1), x, y); last = v; };
 const radial = (g, cv, x, y, w, h) => {
   if (blur < .03 || !active()) { blur = 0; return; }
   x = x || 0; y = y || 0; w = w || cv.width; h = h || cv.height;
-  const sw = Math.max(1, Math.min(640, w >> 1)), sh = Math.max(1, Math.round(sw * h / w));
-  if (!small) { small = mk(sw, sh); sg = small.getContext('2d'); }
-  if (small.width !== sw || small.height !== sh) { small.width = sw; small.height = sh; }
+  const sw = Math.max(1, Math.round(w * Math.min(.5, 480 / Math.max(w, h)))), sh = Math.max(1, Math.round(sw * h / w));
+  if (!small) { small = mk(sw, sh); sg = small.getContext('2d'); acc = mk(sw, sh); ag = acc.getContext('2d'); }
+  if (small.width !== sw || small.height !== sh) { small.width = acc.width = sw; small.height = acc.height = sh; }
   sg.drawImage(cv, x, y, w, h, 0, 0, sw, sh);
-  g.save();
-  g.setTransform(1, 0, 0, 1, 0, 0);
-  g.beginPath(); g.rect(x, y, w, h); g.clip();
-  g.imageSmoothingEnabled = true; g.globalCompositeOperation = 'source-over';
+  ag.globalAlpha = 1; ag.clearRect(0, 0, sw, sh); ag.globalAlpha = .3 * blur;
   for (let i = 1; i <= 5; i++) {
     const s = 1 + i * .022 * blur;
-    g.globalAlpha = .3 * blur;
-    g.drawImage(small, x - w * bx * (s - 1), y - h * by * (s - 1), w * s, h * s);
+    ag.drawImage(small, -sw * bx * (s - 1), -sh * by * (s - 1), sw * s, sh * s);
   }
+  g.save();
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  g.globalAlpha = 1; g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'low'; g.globalCompositeOperation = 'source-over';
+  g.drawImage(acc, x, y, w, h);
   g.restore();
   blur *= .86;
 };
