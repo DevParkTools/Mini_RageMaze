@@ -132,6 +132,7 @@ function drawGates(){
     }
   }
 }
+const plR=new DPFX.Ribbon(18),ghR=[0,1,2,3].map(()=>new DPFX.Ribbon(16)),GHC=['#ff5a6e','#ff9ad8','#5ae8ff','#ffb04a'];
 function drawMaze(){
   ctx.drawImage(flashOn?cacheW:cacheN,mx,my,mw,mh);
   if(state!=='clear'){
@@ -144,7 +145,7 @@ function drawMaze(){
         if(d===0)continue;
         const cx=mx+(c+0.5)*cell,cy=my+(r+0.5)*cell;
         if(d===1)ctx.drawImage(spr.dot,snap(cx-dw/2),snap(cy-dw/2),dw,dw);
-        else if(blink)ctx.drawImage(spr.pill,snap(cx-pw*pk/2),snap(cy-pw*pk/2),pw*pk,pw*pk);
+        else if(blink){ctx.drawImage(spr.pill,snap(cx-pw*pk/2),snap(cy-pw*pk/2),pw*pk,pw*pk);DPFX.flare(ctx,cx,cy,cell*1.7,mx+mw/2,my+mh/2,.3,'#ffd8a0');}
       }
     }
   }
@@ -162,6 +163,7 @@ function drawMaze(){
       let x,y;
       if(g.state==='house'){x=g.x;y=11+Math.sin(clock*8+g.id*1.7)*0.2;}
       else{const p=gpos(g);x=p.x;y=p.y;}
+      if(state==='play'&&g.state!=='house'){const q=tilePx(x,y);if(!paused)ghR[i].push(q.x,q.y,cell*2);ghR[i].draw(ctx,0,0,cell*.8,g.state==='eaten'?'#dfe8ff':frightT>0?'#7a8cff':GHC[g.id&3],.4);}else ghR[i].clear();
       putTile(ghostImg(g),x,y);
       if(tauntT>0&&tauntId===i&&state==='play'){
         const q0=tilePx(x,y);
@@ -200,6 +202,8 @@ function drawMaze(){
   }else if(state!=='clear'||!fever){
     const moving=pl.dx||pl.dy;
     const fr=moving&&state==='play'?[0,1,2,1][Math.floor(clock*14)%4]:1;
+    {const q=tilePx(pl.c+pl.dx*pl.t,pl.r+pl.dy*pl.t);if(state!=='play')plR.clear();else if(!paused){if(moving)plR.push(q.x,q.y,cell*2);else plR.fade();}
+    plR.draw(ctx,0,0,cell*(dashT>0?1.15:.75),fever?'#ff7af2':'#c8ff2e',dashT>0?.8:.4);}
     const blinkInv=invT>0&&shieldT<=0&&state==='play'&&Math.floor(clock*14)%2===0;
     if(!blinkInv){
       ctx.globalAlpha=dashT>0?0.85:1;
@@ -662,6 +666,8 @@ function render(){
     drawInter();
   }else{
     drawMaze();
+    if(cfg.shake){const q=tilePx(plx,ply);DPFX.rise(dashT>.3?.24:shakeT,.23,.45,q.x/W,q.y/H);}
+    DPFX.radial(ctx,cv);
     drawHud();
     if(cheer.t>0&&(state==='play'||state==='ready')){
       const k=Math.min(1,cheer.t*2.2),pop=1+0.4*Math.max(0,cheer.t-1.45)*5;
